@@ -113,3 +113,50 @@ _**What are the implications of your solution for future developments?**_
 My solution needs an interface to handle the submission of an image/keywords and display the description of the product
 
 ## Retrieve the data
+
+### List the data i need
+
+In order to develop an effective description generation tool , it's essential to carefully define and collect the necessary data. The success of the machine learning model and the quality of generated descriptions heavily depend on the quality and diversity of the data used for training and testing.
+
+1. Image Data
+
+Selecting a high-quality image dataset is crucial for training the model. I have to consider the following factors when choosing my image dataset:
+
+Diversity: Ensure that the dataset covers a wide range of subjects, scenes, and contexts relevant to the intended application of the description generation tool.
+
+Size: A larger dataset often leads to better model performance. I have to aim to have a substantial number of images to capture various scenarios.
+
+Resolution: Higher resolution images generally provide more detail but it's important to strike a balance to avoid excessive computational requirements.
+
+2. Description Retrieval
+
+Collecting Examples: Retrieve descriptive sentences from a dataset to use as examples for building a final description. These sentences can serve as templates or reference points during the generation process. An hundred of descriptions can be good enough. I also need to make sure that they are diverse enough.
+
+## Find and document where I can obtain the data
+
+I chose to use [Ebay API](https://developer.ebay.com/) to get the data I need to build my tool. With their API you can retrieve a lot of data from existing ads on their application with ease. You just have to create an account on Ebay Developers Program and connect to their api via a personal key.
+
+To technically fetch the data, I will be utilizing the [ebay_rest](https://github.com/matecsaj/ebay_rest) library, which includes helpful utilities to assist me in extracting the necessary information from the eBay API."
+
+
+## Verify how much place data will have to take
+
+### Images
+
+Average Image Size: 500 KB
+Number of Images: 10,000
+
+### Description
+
+Average Description Size: 200 characters (approx. 400 bytes)
+Number of Descriptions: 10,000
+
+### Calculations:
+
+Total Image Size: 500 KB * 10,000 = 5,000,000 KB (or 4.77 GB)
+Total Description Size: 400 bytes * 1,000 = 400,000 bytes (or 3.81 MB)
+
+
+
+
+
