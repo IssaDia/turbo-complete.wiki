@@ -157,6 +157,32 @@ Total Image Size: 500 KB * 10,000 = 5,000,000 KB (or 4.77 GB)
 Total Description Size: 400 bytes * 1,000 = 400,000 bytes (or 3.81 MB)
 
 
+## Verify legal obligations, obtain necessary authorization if required.
 
+Here's [API LICENSE AGREEMENT](https://developer.ebay.com/join/api-license-agreement)
 
+## Create a workspace
 
+To begin my machine learning project, I'll need to create an environment and download essential libraries. 
+
+First, I will install an isolated environment to ensure the consistency of my setup. I will do this by installing venv using 
+
+```python3 -m pip install virtualenv```
+
+Next, create a virtual environment (venv) using the command python -m venv /path/to/new/virtual/environment.
+
+Activate the venv using the command source /pathToVenv/bin/activate.
+
+Now, integrate the following libraries into this venv:
+
+Numpy
+Pandas
+Matplotlib
+Scikit-learn
+You can also include 'dtale' as seen previously and potentially 'tensorflow' if you plan to use it.
+
+To integrate a library, use the command python3 -m pip install LIBRARY_NAME.
+
+You can also create a requirements.txt file, which will serve as a basis for installing libraries for any new machine learning project. Adapt it to match the specific requirements of your project."
+
+In this section, you can customize the instructions by replacing "LIBRARY_NAME" with the actual names of the libraries you want to install for your machine learning project. Additionally, you can provide more specific details about the project's requirements and dependencies as needed.
