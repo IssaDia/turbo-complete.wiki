@@ -181,12 +181,40 @@ Then I Activate the venv using
 
 ```source venv/bin/activate```
 
-Now, integrate the following libraries into this venv:
+## EBAY REST
 
-Numpy
-Pandas
-Matplotlib
-Scikit-learn
-You can also include 'dtale' as seen previously and potentially 'tensorflow' if you plan to use it.
+Ebay Rest is a  Python library for interacting with the eBay RESTful APIs.
 
-To integrate a library, use the command python3 -m pip install LIBRARY_NAME.
+It can be installed using pip 
+
+```pip install ebay_rest```
+
+
+### Getting started
+
+before using this library, I need to get eBay API credentials. If you don't have them already, follow these steps:
+
+1. Go to the [eBay Developer Program](https://developer.ebay.com/tools/quick-start) and sign up for an account
+2. Create a new application and generate your API keys.
+
+Now I can start using the eBay REST library.
+
+Here's how I connect to EBAY API 
+
+````
+from ebay_rest import API, Error
+
+
+class EBAY_API:
+    def __init__(self, application : str, user : str, header : str):
+        self.application = application
+        self.user = user
+        self.header = header
+    
+    def connect(self):
+        try:
+            api = API(application=self.application, user=self.user, header=self.header)
+            self.api = api
+        except Error as error:
+            print(f'Error {error.number} is {error.reason} {error.detail}. \n')
+```
