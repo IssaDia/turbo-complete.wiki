@@ -193,7 +193,6 @@ Then I Activate the venv using
 
 ```pip install pandas```
 
-
 > Matplotlib
 
 ```pip install matplotlib```
@@ -202,9 +201,13 @@ Then I Activate the venv using
 
 ```pip install scikit-learn```
 
+> Dtale
 
+```pip install dtale```
 
+> TensorFlow
 
+```pip install tensorflow```
 
 * EBAY REST
 
@@ -244,4 +247,8 @@ class EBAY_API:
             print(f'Error {error.number} is {error.reason} {error.detail}. \n')
 ```
 
-Numpy
+* Beatiful soup
+
+```pip install beautifulsoup4```
+
+I need this library to strip HTML tags from an input HTML string and extract the text content from it.
