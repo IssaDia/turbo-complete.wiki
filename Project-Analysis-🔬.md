@@ -181,7 +181,32 @@ Then I Activate the venv using
 
 ```source venv/bin/activate```
 
-## EBAY REST
+### Libraries I need
+
+* Essentials
+
+> Numpy
+
+```pip install numpy```
+
+> Pandas
+
+```pip install pandas```
+
+
+> Matplotlib
+
+```pip install matplotlib```
+
+> Scikit-learn
+
+```pip install scikit-learn```
+
+
+
+
+
+* EBAY REST
 
 Ebay Rest is a  Python library for interacting with the eBay RESTful APIs.
 
@@ -190,7 +215,7 @@ It can be installed using pip
 ```pip install ebay_rest```
 
 
-### Getting started
+Getting started
 
 before using this library, I need to get eBay API credentials. If you don't have them already, follow these steps:
 
@@ -218,3 +243,5 @@ class EBAY_API:
         except Error as error:
             print(f'Error {error.number} is {error.reason} {error.detail}. \n')
 ```
+
+Numpy
