@@ -229,7 +229,7 @@ Now I can start using the eBay REST library.
 
 Here's how I connect to EBAY API 
 
-````
+```
 from ebay_rest import API, Error
 
 
