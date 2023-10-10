@@ -252,3 +252,9 @@ class EBAY_API:
 ```pip install beautifulsoup4```
 
 I need this library to strip HTML tags from an input HTML string and extract the text content from it.
+
+## Retrieve the data
+
+I chose to use a modular architecture that allow me to have a clear responsabilities separation. It offers the flexibility and adaptability needed to work with various APIs and efficiently handle data retrieval and transformation.
+
+Check info on the architecture here
