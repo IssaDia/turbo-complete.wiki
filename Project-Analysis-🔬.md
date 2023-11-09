@@ -258,3 +258,21 @@ I need this library to strip HTML tags from an input HTML string and extract the
 I chose to use a modular architecture that allow me to have a clear responsabilities separation. It offers the flexibility and adaptability needed to work with various APIs and efficiently handle data retrieval and transformation.
 
 Check info on the architecture here
+
+## Convert the data in a format i can  manipulate easily(without changing it)
+
+### Descriptions
+
+At first I chose to build a CSV with all my descriptions and pass it to the algorythm directly after cleaning it but after reflexion I rather store them in a database and retrieve data using an api.
+
+The format of a description in the database looks like this:
+````
+class Description() :
+    def __init__(self, description_id, description_category, description_text):
+        self.description_id = description_id
+        self.description_category = description_category
+        self.description_text = description_text
+```
+So I get all these specific data from Ebay api
+
+### Images
