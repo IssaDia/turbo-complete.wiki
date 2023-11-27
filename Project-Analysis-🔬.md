@@ -249,7 +249,8 @@ Here's the method I use to get descriptions from EBAY API
 At first I chose to build a CSV with all my descriptions and pass it to the algorythm directly after cleaning it but after reflexion I rather store them in a database and retrieve data using an api.
 
 The format of a description in the database looks like this:
-````
+
+```
 class Description() :
     def __init__(self, description_id, description_category, description_text):
         self.description_id = description_id
