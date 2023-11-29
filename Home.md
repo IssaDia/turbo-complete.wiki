@@ -1,133 +1,254 @@
-## Définition du Problème et Aperçu
+Pour ce projet, j'ai établi une liste de contrôle basée sur le livre "Hands On Machine Learning with Scikit-Learn & Tensorflow" d'Aurélien Géron pour estimer la valeur du projet utilisant l'IA.
 
-**Objectif du Système :**
-L'objectif est de rationaliser le processus de création d'annonces de produits sur les plateformes de commerce électronique. Ce projet vise à alléger la tâche fastidieuse de la rédaction de descriptions de produits, qui peut être une tâche fastidieuse pour les utilisateurs, affectant finalement la rétention des utilisateurs.
+# Les 8 grandes étapes de cette liste de contrôle
 
-Le but du système est de générer des annonces convaincantes basées sur des images d'entrée, en utilisant des techniques d'intelligence artificielle (IA) et de génération de langage naturel (NLG). Il analysera une image, interprétera le contexte et générera une description écrite adaptée à la publicité.
+## Cadrer le problème et avoir une vue d'ensemble.
 
-**Utilisation et Impact :**
-La solution cible les entreprises et les organisations qui souhaitent aider leurs utilisateurs à créer rapidement des annonces efficaces. L'impact pourrait être significatif, augmentant potentiellement la fréquence des annonces ou des mises à jour de profil sur leurs plates-formes et, par conséquent, stimulant les revenus et les ventes.
+**_Quel est l'objectif du système que vous construisez?_**
 
-**Solution Actuelle :**
-Des outils existants tels que Jasper ou ChatGPT permettent aux utilisateurs de créer des descriptions de produits en fonction de mots-clés. Cependant, ces solutions ne sont pas intégrées de manière transparente dans des applications axées sur la publicité ou les mises à jour de profil.
+L'objectif est de faciliter la rédaction d'une annonce sur les applications de commerce électronique. Cette tâche peut être ennuyeuse pour certains utilisateurs et entraîner une perte de rétention.
 
-**Paradigme d'Apprentissage :**
-Ce problème s'inscrit dans le cadre de l'apprentissage supervisé. Le système sera formé sur un ensemble de données étiquetées d'images et de leurs mots-clés ou descriptions correspondants. Les réseaux neuronaux convolutionnels (CNN) géreront l'analyse d'image, tandis que les réseaux neuronaux récurrents (RNN) seront utilisés pour la génération de langage naturel.
+Le but est de générer une publicité basée sur une image d'entrée, en utilisant des techniques d'intelligence artificielle (IA) et de génération de langage naturel (NLG).
 
-**Métriques de Performance :**
-Les métriques d'évaluation comprennent l'engagement publicitaire, la cohérence et la naturalité du contenu généré, la pertinence de l'image, la créativité et l'absence de contenu générique. Ces métriques sont alignées sur l'objectif commercial d'améliorer l'engagement et l'intérêt des utilisateurs.
+Mon système sera capable d'analyser une image, de comprendre le contexte, puis de générer une description écrite adaptée à une annonce.
 
-**Hypothèses :**
-Les hypothèses comprennent une relation authentique entre l'image et le contenu généré, suffisamment d'informations dans l'image pour un contenu significatif, la pertinence de l'image pour le contexte spécifique et l'adéquation du langage pour le public cible.
+L'objectif ultime est d'aider les gens à créer des publicités ou des profils engageants et persuasifs qui captivent l'attention du public cible.
 
-**Solution Manuelle :**
-Résoudre manuellement le problème implique de déterminer la catégorie de l'image, d'associer des mots pertinents, de considérer le style d'écriture pour le public cible et de créer une publicité engageante et sans erreur.
+_**Comment votre solution sera-t-elle utilisée, et quel impact aura-t-elle?**_
 
-**Exigences en Matière de Données :**
-Un ensemble de données diversifié d'images de haute qualité, comprenant des informations sur le produit, des détails sur le public cible et des informations sur la stratégie publicitaire. De plus, différents types de langage pour des annonces variées sont nécessaires.
+La solution peut être utilisée par des entreprises et des organisations qui veulent aider leurs utilisateurs à créer des publicités efficaces et rapides. Cela pourrait avoir un impact significatif sur le nombre d'annonces ou de profils mis à jour sur leur plateforme. Ainsi, cela pourrait potentiellement contribuer à augmenter les revenus et les ventes pour ces entreprises.
 
-**Fonctionnalités Pertinentes dans les Données :**
-Fonctionnalités visuelles (couleurs, objets, composition), informations sur le produit, informations sur le public cible, informations sur la stratégie publicitaire et langage/style d'écriture.
+Voici l'algorithme que j'ai en tête :
 
-**Méthodes de Vérification :**
-Vérification humaine, tests A/B par rapport aux annonces rédigées manuellement, métriques de performance (engagement, taux de conversion) et surveillance continue.
+![image](https://github.com/IssaDia/turbo-complete/assets/44264590/79752f2e-0bd8-403e-9f18-5cb2251f7fee)
 
-**Implications Futures :**
-Le système nécessite une interface pour la soumission d'images/mots-clés et l'affichage de descriptions générées.
+_**Quelle est la solution actuelle à ce problème (le cas échéant), et à quel point fonctionne-t-elle?**_
 
-## Récupération des Données
+Actuellement, les gens peuvent utiliser des outils tels que Jasper ou ChatGPT pour créer des descriptions de produits basées sur des mots-clés, mais ce ne sont pas des solutions intégrées dans des applications liées aux publicités ou à la mise à jour des profils.
 
-### Liste des Données Nécessaires
+_**Comment pouvez-vous formuler ce problème en termes d'apprentissage supervisé, non supervisé ou par renforcement?**_
 
-**1. Données d'Images :**
-   - Diversité : Large couverture de sujets, de scènes et de contextes pertinents pour l'application prévue de l'outil de génération de descriptions.
-   - Taille : Un ensemble de données plus grand conduit généralement à de meilleures performances du modèle.
-   - Résolution : Équilibre entre les détails et les exigences computationnelles.
+Ce problème peut être formulé en termes d'apprentissage supervisé, où le système est formé avec un ensemble de données étiquetées d'images et de leurs noms/mots-clés correspondants.
 
-**2. Récupération de Descriptions :**
-   - Exemples : Récupérer des phrases descriptives d'un ensemble de données pour les utiliser comme exemp
+Une fois que l'ensemble de données est préparé, le système peut être formé en utilisant des algorithmes d'apprentissage supervisé tels que les réseaux neuronaux convolutionnels (CNN) pour l'analyse d'image et les réseaux neuronaux récurrents (RNN) pour la génération de langage naturel.
 
-les lors de la construction de descriptions finales.
+_**Quelle métrique de performance devriez-vous utiliser pour évaluer le succès de votre système?**_
 
-## Recherche et Documentation sur l'Obtention des Données
+Le succès de mon système peut être évalué à l'aide de plusieurs métriques de performance :
 
-**1. Images :**
-   - Utilisation de ResNet50 : Modèle AI avancé pour le traitement et la compréhension efficaces des images.
-   - Taille moyenne des images : 500 Ko
-   - Nombre d'images : 10 000
-   - Taille totale des images : 5 000 000 Ko (ou 4,77 Go)
+* Engagement publicitaire : Mesurer le nombre de publications ou de nouveaux profils déterminera s'il y a plus d'engagement en utilisant notre système.
 
-**2. Descriptions :**
-   - Utilisation de l'API eBay : Pour obtenir un ensemble de données de descriptions.
-   - Utilisation de la bibliothèque `ebay_rest` pour extraire les informations nécessaires de l'API eBay.
+* Cohérence et naturalité : Évaluer le contenu généré en le comparant à un ensemble de contenu généré par des humains.
 
-## Vérification des Obligations Légales
+* Pertinence de l'image : Mesurer la pertinence de la sortie en fonction de l'image fournie en entrée.
 
-Consulter l'**ACCORD DE LICENCE DE L'API** [ici](https://developer.ebay.com/join/api-license-agreement).
+* Créativité : Mesurer la diversité et la créativité du contenu généré et éviter le contenu générique.
 
-## Création d'un Espace de Travail
+_**La métrique de performance est-elle alignée sur l'objectif commercial?**_
 
-Organisation stratégique du projet en trois référentiels distincts :
+Ces métriques de performance sont alignées sur l'objectif commercial, car le but ultime est de générer du contenu qui améliore l'engagement et l'intérêt des utilisateurs.
 
-1. **Référentiel Frontend :**
-   - Interface utilisateur et application globale.
-   - Composants frontend, interactions utilisateur et interface d'interaction.
+_**Quelles hypothèses faites-vous sur le problème? Ces hypothèses sont-elles valides?**_
 
-   [Référentiel Frontend](https://github.com/IssaDia/turbo-complete-app)
+* Il doit exister une relation réelle entre l'image et le contenu généré.
 
-2. **Référentiel Algorithmique :**
-   - Logique centrale et capacités de traitement.
-   - Analyse d'images et génération de résultats significatifs.
+* L'image doit contenir suffisamment d'informations pour générer un contenu significatif.
 
-   [Référentiel Algorithmique](https://github.com/IssaDia/turbo-complete-algo)
+* L'image doit être pertinente dans le contexte spécifique.
 
-3. **Référentiel Récupération et Stockage de Données :**
-   - Récupération de données à partir d'API externes.
-   - Gestion du stockage des données traitées.
+* Le langage et le style d'écriture doivent être appropriés pour le public cible.
 
-   [Référentiel Données](https://github.com/IssaDia/turbo_complete-data)
+Toutes ces hypothèses semblent être valides car elles dépendent des performances du système.
 
-Cette structure en trois référentiels offre une organisation claire du code, facilite la collaboration et permet une mise à jour ou une modification indépendante de chaque composant.
+_**Comment résoudriez-vous ce problème manuellement si vous deviez le faire?**_
 
-## Récupération des Données
 
-Méthode utilisée pour obtenir des descriptions de l'API eBay :
+
+Si je devais résoudre le problème manuellement, je devrais :
+
+* Vérifier l'image pour déterminer sa catégorie, puis réfléchir aux mots associés à l'image.
+
+* Penser au style d'écriture en fonction du public ciblé.
+
+* Rédiger une annonce en utilisant tous les éléments des étapes précédentes. Rendre l'annonce assez bonne pour capturer l'attention et l'intérêt du spectateur.
+
+* Examiner les erreurs pour détecter d'éventuelles fautes de grammaire.
+
+_**Quel type de données avez-vous besoin, et combien en faut-il?**_
+
+J'ai besoin d'un ensemble de données d'images vaste et diversifié pour entraîner mon modèle. L'ensemble de données devrait être représentatif du type d'images qui seront soumises.
+
+Les images de l'ensemble de données doivent être de haute qualité et avoir suffisamment de complexité pour garantir que le système peut traiter efficacement une gamme d'images.
+
+J'ai besoin de différents types d'annonces en termes de langage aussi.
+
+La quantité de données dépendra de la complexité du système et de leur qualité.
+
+Idéalement, nous utiliserons une très grande quantité de données pour que ce système ait les meilleures performances possibles.
+
+Cependant, une grande quantité de données pourrait poser des défis en termes de traitement et d'entraînement.
+
+_**Quelles sont les caractéristiques pertinentes des données qui vous aideront à résoudre le problème?**_
+
+* Caractéristiques visuelles : telles que les couleurs, les objets et la composition de l'image.
+
+* Informations sur le produit : Comprend des informations sur le produit telles que ses caractéristiques, ses avantages,...
+
+* Informations sur le public cible : comme les intérêts, les données démographiques, les budgets, les préférences. Peut être utilisé pour des publicités plus adaptées.
+
+* Informations sur la stratégie publicitaire : Objectif de la publicité, ton...
+
+* Langue et style d'écriture : Cela peut garantir que l'annonce générée est appropriée pour le public cible.
+
+_**Comment vérifierez-vous que votre solution fonctionne?**_
+
+* Vérification humaine : Nous pouvons faire en sorte qu'une personne examine si l'annonce générée est cohérente et nous fournisse des commentaires sur la qualité, la pertinence, ...
+
+* Test A/B : Comparer une annonce rédigée manuellement et une annonce générée par l'IA. Peut aider à vérifier que notre système est performant.
+
+* Métriques de performance : Vérifier l'engagement, les taux de conversion pour les entreprises qui utilisent notre système.
+
+* Surveillance continue : Vérifier les performances au fil du temps pour s'assurer qu'elles restent efficaces et pertinentes.
+
+_**Quelles sont les implications de votre solution pour les développements futurs?**_
+
+Ma solution nécessite une interface pour gérer la soumission d'une image/de mots-clés et afficher la description du produit.
+
+## Obtenir les données
+
+### Listez les données dont j'ai besoin
+
+Pour développer un outil efficace de génération de descriptions, il est essentiel de définir et de collecter soigneusement les données nécessaires. Le succès du modèle d'apprentissage automatique et la qualité des descriptions générées dépendent fortement de la qualité et de la diversité des données utilisées pour la formation et les tests.
+
+1. Données d'images
+
+Le choix d'un ensemble de données d'images de haute qualité est crucial pour la formation du modèle. Je dois tenir compte des facteurs suivants lors du choix de mon ensemble de données d'images :
+
+Diversité : Assurer que l'ensemble de données couvre une large gamme de sujets, de scènes et de contextes pertinents pour l'application prévue de l'outil de génération de descriptions.
+
+Taille : Un ensemble de données plus important conduit souvent à de meilleures performances du modèle. Je dois viser un nombre substantiel d'images pour couvrir divers scénarios.
+
+Résolution : Des images de résolution plus élevée fournissent généralement plus de détails, mais il est important de trouver un équilibre pour éviter des exigences computationnelles excessives.
+
+2. Récupération de descriptions
+
+Collecter des exemples : Récupérer des phrases descriptives à partir d'un ensemble de données pour les utiliser comme exemples pour la construction d'une description finale. Ces phrases peuvent servir de modèles ou de points de référence pendant le processus de génération. Une centaine de descriptions peut être suffisante. Je dois également m'assurer qu'elles sont assez diversifiées.
+
+## Trouver et documenter où je peux obtenir les données
+
+1. Images
+
+J'ai choisi d'utiliser ResNet50 pour l'analyse d'image. ResNet50 est un modèle avancé d'intelligence artificielle (IA) conçu pour le traitement et la compréhension efficaces des images. Développé par Microsoft, il aborde la tâche d'exécution d'algorithmes complexes de reconnaissance d'image sur des appareils ayant des capacités computationnelles limitées, tels que les téléphones mobiles et autres dispositifs périphériques.
+
+2. Description
+
+J'ai choisi d'utiliser [l'API eBay](https://developer.ebay.com/) pour obtenir l'ensemble de données de descriptions dont j'ai besoin pour construire mon outil. Avec leur API, vous pouvez récupérer facilement de nombreuses données à partir d'annonces existantes sur leur application. Il vous suffit de créer un compte sur le programme des développeurs eBay et de vous connecter à leur API via une clé personnelle.
+
+Pour récupérer techniquement les données, j'utiliserai la bibliothèque [ebay_rest](https://github.com/matecsaj/ebay_rest), qui inclut des utilitaires utiles pour m'aider à extraire les informations nécessaires de l'API eBay.
+
+## Vérifier combien d'espace les données prendront
+
+### Images
+
+Taille moyenne de l'image : 500 Ko
+Nombre d'images : 10 000
+
+### Description
+
+Taille moyenne de la description : 200 caractères (environ 400 octets)
+Nombre de descriptions : 10 000
+
+### Calculs :
+
+Taille totale de l'image : 500 Ko * 10 000 = 5 000 000 Ko (ou 4,77 Go)
+Taille totale de la description : 400 octets * 1 000 = 400 000 octets (ou 3,81 Mo)
+
+## Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
+
+## Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
+
+Voici [L'ACCORD DE LICENCE DE L'API](https://developer.ebay.com/join/api-license-agreement).
+
+## Créer un espace de travail
+
+J'ai organisé stratégiquement mon projet en trois dépôts distincts, chacun servant un but spécifique pour améliorer la modularité, la maintenabilité et la collaboration :
+
+- Dépôt Frontend :
+
+Ce dépôt se concentre sur l'interface utilisateur et l'application globale. Il comprend les composants frontend, les interactions utilisateur et l'interface à travers laquelle les utilisateurs interagissent avec le système.
+[https://github.com/IssaDia/turbo-complete-app](https://github.com/IssaDia/turbo-complete-app)
+
+- Dépôt Algorithmique :
+
+Le dépôt algorithmique est dédié au logement de l'algorithme d'analyse d'image. Ici, la logique de base et les capacités de traitement résident, assurant une séparation claire des préoccupations. Ce dépôt est responsable de l'analyse des images et de la génération de résultats significatifs.
+[https://github.com/IssaDia/turbo-complete-algo](https://github.com/IssaDia/turbo-complete-algo)
+
+Dépôt de Récupération et de Stockage des Données :
+
+Le troisième dépôt gère la récupération et le stockage des données. Il interagit avec des API externes ou des sources pour récupérer les données nécessaires, telles que des images ou d'autres informations pertinentes. De plus, il gère le stockage des données traitées, assurant un référentiel de données centralisé et organisé.
+[https://github.com/IssaDia/turbo_complete-data](https://github.com/IssaDia/turbo_complete-data)
+
+Cette structure de trois dépôts offre plusieurs avantages, notamment une organisation de code plus claire, une collaboration plus facile entre les membres de l'équipe et la flexibilité pour mettre à jour ou modifier chaque composant indépendamment. Elle facilite également l'utilisation de systèmes de contrôle de version et d'intégration continue, simplifiant les processus de développement et de déploiement.
+
+Vous pouvez accéder à une documentation spécifique pour chaque projet sur leur dépôt GitHub respectif.
+
+## Récupérer les données
+
+Voici la méthode que j'utilise pour obtenir des descriptions depuis l'API EBAY :
 
 ```python
-def insert_description(self, keyword, num_elements):
-    ebay_api_client = EBAY_REST_PROVIDER()
-    fetch_descriptions = GET_DESCRIPTIONS_USE_CASE(ebay_api_client)
+ def insert_description(self, keyword, num_elements):
 
-    try:
-        existing_descriptions = self.get_descriptions(keyword, num_elements)
+# Étape 1 : Créer une instance du client API REST eBay
+        ebay_api_client = EBAY_REST_PROVIDER()
 
-        if existing_descriptions:
-            return existing_descriptions
+# Étape 2 : Récupérer les descriptions en utilisant un cas d'utilisation spécifique
 
-        descriptions = fetch_descriptions.execute(keyword, num_elements)
-        client = self._mongodb_client._client
-        db = client.turbo
-        collection = db.description
+        fetch_descriptions = GET_DESCRIPTIONS_USE_CASE(ebay_api_client)
+        client = self._mongodb_client._client 
+        try:
 
-        description_documents = [
-            {
-                "id": description.description_id,
-                "category": description.description_category,
-                "text": description.description_text,
-                "keyword": description.description_keyword
-            }
-            for description in descriptions
-        ]
+# Étape 3 : Vérifier si des descriptions existent déjà pour le mot-clé donné et le nombre d'éléments
 
-        collection.insert_many(description_documents, ordered=True, bypass_document_validation=False, session=None)
+            existing_descriptions = self.get_descriptions(keyword, num_elements)
 
-    except Exception as e:
-        print(f"An error occurred while inserting descriptions: {e}")
+# Étape 3a : Si des descriptions existent, les retourner sans en insérer de nouvelles
+            if existing_descriptions:
+                return existing_descriptions
+
+ # Étape 4 : Si des descriptions n'existent pas, récupérer de nouvelles descriptions depuis l'API eBay
+            descriptions = fetch_descriptions.execute(keyword, num_elements)
+
+# Étape 5 : Se connecter à la base de données MongoDB
+            client = self._mongodb_client._client
+            db = client.turbo
+
+# Étape 6 : Accéder à la collection 'description' dans la base de données 'turbo'
+            collection = db.description
+
+# Étape 7 : Préparer une liste de documents de description pour l'insertion
+            description_documents = [
+                {
+                    "id": description.description_id,
+                    "category": description.description_category,
+                    "text": description.description_text,
+                    "keyword": description.description_keyword
+                }
+                for description in descriptions
+            ]
+
+# Étape 8 : Insérer les documents de description dans la collection MongoDB
+            collection.insert_many(description_documents, ordered=True, bypass_document_validation=False, session=None)
+        except Exception as e:
+# Étape 9 : Gérer toutes les exceptions qui pourraient survenir pendant le processus d'insertion
+            print(f"Une erreur s'est produite lors de l'insertion des descriptions : {e}")
 ```
 
-## Conversion des Données dans un Format Manipulable
+## Convertir les données dans un format que je peux manipuler facilement (sans les changer)
 
-Les descriptions sont stockées dans une base de données MongoDB avec le format :
+Au début, j'ai choisi de construire un fichier CSV avec toutes mes descriptions et de le passer à l'algorithme directement après le nettoyage, mais après réflexion, j'ai préféré les stocker dans une base de données et récupérer les données en utilisant une API.
+
+Le format d'une description dans la base de données ressemble à ceci :
 
 ```python
 class Description():
@@ -137,11 +258,15 @@ class Description():
         self.description_text = description_text
 ```
 
-Les données sensibles sont supprimées à l'aide de la méthode `strip_email_phone`.
+Ainsi, j'obtiens toutes ces données spécifiques de l'API eBay.
+
+## Assurer que les données sensibles sont supprimées ou protégées (anonymisées).
+
+Pour m'assurer que les données sensibles sont supprimées des descriptions que je reçois de l'API eBay, j'ai créé une méthode qui supprime l'e-mail et le téléphone du texte :
 
 ```python
-def strip_email_phone(text : str):
-    return  re.sub(r'\S+@\S+|\b(?:\+\d{1,2}\s?)?\(?\d{1,4}\)?[-.\s]?\d{1,5}[-.\s]?\d{1,6}\b', '', text)
+def strip_email_phone(text: str):
+    return re.sub(r'\S+@\S+|\b(?:\+\d{1,2}\s?)?\(?\d{1,4}\)?[-.\s]?\d{1,5}[-.\s]?\d{1,6}\b', '', text)
 ```
 
-Cet aperçu offre une compréhension complète du projet, couvrant la définition du problème, la récupération et le stockage des données, les considérations légales et l'organisation de l'espace de travail.
+Cela garantit que les adresses e-mail et les numéros de téléphone sont supprimés du texte.
