@@ -138,15 +138,17 @@ Collecter des exemples : Récupérer des phrases descriptives à partir d'un ens
 
 1. Images
 
-J'ai choisi d'utiliser ResNet50 pour l'analyse d'image. ResNet50 est un modèle avancé d'intelligence artificielle (IA) conçu pour le traitement et la compréhension efficaces des images. Développé par Microsoft, il aborde la tâche d'exécution d'algorithmes complexes de reconnaissance d'image sur des appareils ayant des capacités computationnelles limitées, tels que les téléphones mobiles et autres dispositifs périphériques.
+J'ai choisi d'utiliser un modéle de type ResNet50/MobileNetV2 pour l'analyse d'image. Ce sont des  modèles avancés d'intelligence artificielle (IA) conçu pour le traitement et la compréhension efficaces des images. Développé par Microsoft/Google, ils abordent la tâche d'exécution d'algorithmes complexes de reconnaissance d'image sur des appareils ayant des capacités computationnelles limitées, tels que les téléphones mobiles et autres dispositifs périphériques.
 
 2. Description
 
-J'ai choisi d'utiliser [l'API eBay](https://developer.ebay.com/) pour obtenir l'ensemble de données de descriptions dont j'ai besoin pour construire mon outil. Avec leur API, vous pouvez récupérer facilement de nombreuses données à partir d'annonces existantes sur leur application. Il vous suffit de créer un compte sur le programme des développeurs eBay et de vous connecter à leur API via une clé personnelle.
+Pour cette preuve de conceprt, j'ai choisi d'utiliser [l'API eBay](https://developer.ebay.com/) pour obtenir l'ensemble de données d'annonces dont j'ai besoin pour construire mon outil. Avec leur API, vous pouvez récupérer facilement de nombreuses données à partir d'annonces existantes sur leur application. Il vous suffit de créer un compte sur le programme des développeurs eBay et de vous connecter à leur API via une clé personnelle.
 
 Pour récupérer techniquement les données, j'utiliserai la bibliothèque [ebay_rest](https://github.com/matecsaj/ebay_rest), qui inclut des utilitaires utiles pour m'aider à extraire les informations nécessaires de l'API eBay.
 
-## Vérifier combien d'espace les données prendront
+Evidemment, cette façon de procéder sera à adapter selon le client. Nous espérons avoir accès aux annonces de l'entreprise ciblée afin de pouvoir générer des annonces qui correspondent aux besoins métiers.
+
+## Vérifier combien d'espace les données prendront (données approximatives estimées en amont)
 
 ### Images
 
@@ -163,11 +165,27 @@ Nombre de descriptions : 10 000
 Taille totale de l'image : 500 Ko * 10 000 = 5 000 000 Ko (ou 4,77 Go)
 Taille totale de la description : 400 octets * 1 000 = 400 000 octets (ou 3,81 Mo)
 
-## Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
 
 ## Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
 
-Voici [L'ACCORD DE LICENCE DE L'API](https://developer.ebay.com/join/api-license-agreement).
+1. Images
+
+Les dataset d'images étant fournies par des modéles existants et spécifiques, nous sommes pour le moment obligés de faire confiance sur le fait que ces modèles utilisent des images pour lesquels ils ont l'autorisation de manipuler.
+
+2. Annonces
+
+Pour cette preuve de concept, j'ai utilisé l'API d'Ebay pour récupérer des annonces mais le développement de l'application sera lié aux besoins des clients et de leur particularité.
+
+Voici néanmoins [L'ACCORD DE LICENCE DE L'API d'Ebay](https://developer.ebay.com/join/api-license-agreement).
+
+## Vérifier combien de place la data va occuper
+
+La place de la data dépendra forcément des modéles utilisés et du nombre d'annonces à analyser par le LLM.
+En ce qui concerne les images, à titre d'exemple, le modéle Resnet50 occupe moins de 100MB. Pour ce qui est des annonces, un set de 150 annonces stockés sur MongoDB représente 212KB.
+
+## Obtenir les autorisations d'accès (informatique)
+
+Les modéles utilisés dans la preuve de concept sont open source et ne nécessite pas d'autorisation particuliére. L'utilisation de l'API d'Ebay est aussi libre d'accés et ne nécessite qu'une création d'un compte sur la plateforme dédiée.
 
 ## Créer un espace de travail
 
@@ -194,7 +212,7 @@ Vous pouvez accéder à une documentation spécifique pour chaque projet sur leu
 
 ## Récupérer les données
 
-Voici la méthode que j'utilise pour obtenir des descriptions depuis l'API EBAY :
+Aprés la récupération d'une clé spécifique, de l'installation de la librairie ebay_rest et sa configuration, voici la méthode que j'utilise pour obtenir des annonces depuis l'API EBAY :
 
 ```python
  def insert_description(self, keyword, num_elements):
@@ -244,6 +262,10 @@ Voici la méthode que j'utilise pour obtenir des descriptions depuis l'API EBAY 
             print(f"Une erreur s'est produite lors de l'insertion des descriptions : {e}")
 ```
 
+Cette récupération est effectuée chaque fois qu'une image est postée et qu'un mot correspondant à l'image est déterminé.
+
+A noter que certains principes de la clean architecture ne sont pas encore appliqués et seront nécessaires pour des scripts de ce genre. Le principe de single responsability serait à appliquer pour une meilleure lisibilité et maintenabilité.
+
 ## Convertir les données dans un format que je peux manipuler facilement (sans les changer)
 
 Au début, j'ai choisi de construire un fichier CSV avec toutes mes descriptions et de le passer à l'algorithme directement après le nettoyage, mais après réflexion, j'ai préféré les stocker dans une base de données et récupérer les données en utilisant une API.
@@ -260,7 +282,11 @@ class Description():
 
 Ainsi, j'obtiens toutes ces données spécifiques de l'API eBay.
 
+Ces données sont ensuite transmises sous format JSON au modèle LLM.
+
 ## Assurer que les données sensibles sont supprimées ou protégées (anonymisées).
+
+Le cas des annonces
 
 Pour m'assurer que les données sensibles sont supprimées des descriptions que je reçois de l'API eBay, j'ai créé une méthode qui supprime l'e-mail et le téléphone du texte :
 
@@ -269,4 +295,72 @@ def strip_email_phone(text: str):
     return re.sub(r'\S+@\S+|\b(?:\+\d{1,2}\s?)?\(?\d{1,4}\)?[-.\s]?\d{1,5}[-.\s]?\d{1,6}\b', '', text)
 ```
 
-Cela garantit que les adresses e-mail et les numéros de téléphone sont supprimés du texte.
+Cela garantit que les adresses e-mail et les numéros de téléphone sont supprimés du texte. Un nettoyage plus poussé sera sans doute nécessaire pour les versions suivantes de la solution afin d'être dans les clous en terme de respect des données mais aussi pour nourrir notre LLM de la manière la plus efficace avec des annonces de qualité.
+
+Une grande question sera à se poser si la solution est mise sur le marché. Que faire des données qui ont servies à générer une annonce et qui sont stockées sur nos bases de données. Cette question mérite réflexion et sera sans doute au centre des négociations avec les futurs clients.
+
+## Vérifier la taille et le type de la data (time series, sample, géographiques etc.)
+
+La question des annonces : 
+
+La preuve de concept ne repose pas encore sur un dataset d'annonces formaté. Cette question devra être soulevée afin de déterminer ce qui constitue une annonce qui mérite d'être transmise au LLM afin de garantir un output de qualité.
+
+## Explorer la data
+
+Ces questions ne sont pas encore posées en raison de la nature présente du projet. Si nous sommes amenés à changer de stratégie et devoir fournir notre modéle avec un dataset plus imposant et plus spécifique nous reviendrons sur ce sujet.
+
+## Préparer la data
+
+### Préservation des données d'origine
+
+Dans le pipeline mis en place dans cette preuve de concept, les descriptions sont stockées dans une base de données sur MONGO CLOUD aprés avoir été récuperées depuis l'API d'Ebay. Ceci permet de pouvoir récupérer une copie et de les manipuler si nécessaire.
+
+### Répétabilité et reproductibilité
+
+Le stockage de ces données ainsi que leur récupération par le biais d'une API que nous avons mis en place permet d'être accessible facilement pour un contributeur afin d'effectuer des modifications sur celles-ci.
+
+### Sécurité des données
+
+Stocker les données sur MongoDB offre une certaine sécurité car c'est un service en ligne qui a fait ses preuves et qui permet à ses utilisateurs de bénéficier d'un contrôle d'accés sécurisé avec des systémes d'authentification solide. Ce genre de service permet aussi de bénéficier des derniéres mises à jour en terme de sécurité.
+
+### Travailler avec des fonctions
+
+Réutilisabilité
+
+Comme spécifier précédemment, le code de cette preuve de concept doit être amelioré. Certaines fonctions utilisées actuellement ne respectent pas les bases de la clean architecture et certains principes SOLID. Un dossier comprenant les fonctions qui ont vocation a être utilisé plusieurs fois a quand même été mis en place.
+
+Modularité
+
+Les fonctions utilisées dans le projet doivent être découpées davantage afin de rendre le code plus lisible et aussi de permettre une meilleure testabilité de celles ci.
+
+Évolutivité
+
+Même si un travail supplémentaire est nécessaire, les fonctions principales utilisées dans le code sont découpées de façon à faciliter leur modification.
+
+Testabilité
+
+Le temps alloué à cette preuve de concept ne permettait pas de prendre en compte la notion de tests qui pourtant est primordial. Des tests unitaires doivent être mis en place dans les prochaines versions afin de garantir une cohérence au niveau des données partagées et de la bonne mise en oeuvre des différentes API.
+
+Collaboration
+
+Trois dépôts Github avec une documentation permet la venue de collaborateurs sur le projet d'une maniére simple. Un Kanban Github a aussi été mis en place et doit être alimenté par les nouvelles fonctionnalités ou améliorations à mettre en place.
+
+Documentation
+
+Peu de commentaires sont écrits dans le code. La philosophie adoptée étant de produire du code assez explicite pour s'en passer.
+
+### Data cleaning
+
+Traitement des valeurs manquantes
+
+Cette question n'est pas d'actualité sur la preuve de concept mais pourrait devenir une problématique à prendre en compte si le projet poursuit sa route. Néanmoins l'utilisation d'un modéle de reconnaissance d'image garantit un dataset légitime et l'API d'Ebay est basé sur des annonces déja existantes.
+
+Nettoyage des erreurs de saisie
+
+Les annonces récupérées nécessitent une attention particulière et un process pertinent devra être mis en place pour trier les annonces cohérentes. Une étape supplementaire devra surement être mis en place et une vérification faisant appel à l'IA est à étudier.
+
+Gestion des doublons
+
+Une étape supplémentaire devra être aussi mis en place dans le futur afin de s'assurer que les annonces sont uniques. Je pourrais mettre en place un algorithme qui vérifie le contenu des descriptions et s'assure que chacune est unique avant de les stocker.
+
+
