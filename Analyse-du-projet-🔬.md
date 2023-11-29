@@ -1,7 +1,3 @@
-Pour ce projet, j'ai établi une liste de contrôle basée sur le livre "Hands On Machine Learning with Scikit-Learn & Tensorflow" d'Aurélien Géron pour estimer la valeur du projet utilisant l'IA.
-
-# Les 8 grandes étapes de cette liste de contrôle
-
 ## Cadrer le problème et avoir une vue d'ensemble.
 
 **_Quel est l'objectif du système que vous construisez?_**
