@@ -363,4 +363,40 @@ Gestion des doublons
 
 Une étape supplémentaire devra être aussi mis en place dans le futur afin de s'assurer que les annonces sont uniques. Je pourrais mettre en place un algorithme qui vérifie le contenu des descriptions et s'assure que chacune est unique avant de les stocker.
 
+## Travail d'nalyse entre deux modéles permettant l'analyse d'images : MobileNetV2 vs ResNet50
 
+Lorsqu'il s'agit de modèles de réseaux neuronaux pour l'analyse d'images, MobileNetV2 et ResNet50 sont deux choix populaires, chacun apportant des avantages et des caractéristiques distincts. Cette comparaison examine les deux modèles sous différents angles pour aider à choisir celui qui convient le mieux à mon besoin spécifique.
+
+## 1. **Architecture :**
+
+- **MobileNetV2 :** MobileNetV2 a été spécialement conçu pour les applications mobiles et les dispositifs à ressources limitées. Son architecture utilise des blocs résiduels inversés et des couches de séparation de canal, permettant une performance efficace avec une faible consommation de ressources.
+
+- **ResNet50 :** ResNet50, faisant partie de la famille des architectures ResNet, se distingue par l'utilisation de blocs résiduels. Ces blocs facilitent l'apprentissage en profondeur en évitant les problèmes de disparition des gradients. ResNet50 est plus profond que MobileNetV2, ce qui peut être bénéfique pour des tâches complexes.
+
+## 2. **Précision :**
+
+- **MobileNetV2 :** En raison de sa conception légère, MobileNetV2 peut être moins précis que des modèles plus lourds sur des tâches complexes. Cependant, il excelle dans la reconnaissance d'objets et les tâches de vision par ordinateur sur des dispositifs mobiles.
+
+- **ResNet50 :** En général, ResNet50 tend à fournir une précision supérieure sur des ensembles de données complexes. Son architecture en profondeur permet d'apprendre des caractéristiques plus abstraites, ce qui peut être crucial pour certaines applications.
+
+## 3. **Utilisation des Ressources :**
+
+- **MobileNetV2 :** Avec son architecture légère, MobileNetV2 est idéal pour les applications mobiles et les environnements où les ressources, en particulier la puissance de calcul, sont limitées.
+
+- **ResNet50 :** En raison de sa profondeur, ResNet50 nécessite généralement plus de ressources en termes de mémoire et de puissance de calcul. Il est bien adapté aux environnements où les ressources sont moins contraignantes.
+
+## 4. **Taille du Modèle :**
+
+- **MobileNetV2 :** La conception légère de MobileNetV2 se traduit par une taille de modèle plus petite, ce qui est crucial pour les applications mobiles où l'espace de stockage est limité.
+
+- **ResNet50 :** En raison de sa profondeur et de sa complexité, ResNet50 a tendance à avoir une taille de modèle plus grande. Cela peut être un facteur limitant dans des contextes où l'espace de stockage est un problème.
+
+## 5. **Applications Préférentielles :**
+
+- **MobileNetV2 :** Privilégié pour les applications mobiles, la vision par ordinateur sur des dispositifs embarqués et tout scénario où les ressources sont limitées.
+
+- **ResNet50 :** Excellente option pour des tâches complexes de vision par ordinateur, la reconnaissance d'images à haute résolution, et lorsque des performances optimales sont nécessaires sans trop de restrictions sur les ressources.
+
+
+### Verdict
+En conclusion, j'ai fait le choix de ResNet50 par rapport aux exigences spécifiques du projet, notamment en termes de précision, de ressources disponibles et de taille du modèle.En effet,  ResNet50 excelle dans des tâches complexes nécessitant une profondeur significative.
