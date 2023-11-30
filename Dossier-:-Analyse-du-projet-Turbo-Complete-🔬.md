@@ -1,4 +1,4 @@
-## I. Cadrer le problème et avoir une vue d'ensemble.
+# I. Cadrer le problème et avoir une vue d'ensemble.
 
 **_Quel est l'objectif du système que vous construisez?_**
 
@@ -109,9 +109,9 @@ _**Quelles sont les implications de votre solution pour les développements futu
 
 Ma solution nécessite une interface pour gérer la soumission d'une image/de mots-clés et afficher la description du produit.
 
-## II. Obtenir les données
+# II. Obtenir les données
 
-### Listez les données dont j'ai besoin
+## Listez les données dont j'ai besoin
 
 Pour développer un outil efficace de génération de descriptions, il est essentiel de définir et de collecter soigneusement les données nécessaires. Le succès du modèle d'apprentissage automatique et la qualité des descriptions générées dépendent fortement de la qualité et de la diversité des données utilisées pour la formation et les tests.
 
@@ -129,7 +129,7 @@ Résolution : Des images de résolution plus élevée fournissent généralement
 
 Collecter des exemples : Récupérer des phrases descriptives à partir d'un ensemble de données pour les utiliser comme exemples pour la construction d'une description finale. Ces phrases peuvent servir de modèles ou de points de référence pendant le processus de génération. Une centaine de descriptions peut être suffisante. Je dois également m'assurer qu'elles sont assez diversifiées.
 
-## III. Trouver et documenter où je peux obtenir les données
+# III. Trouver et documenter où je peux obtenir les données
 
 1. Images
 
@@ -143,25 +143,25 @@ Pour récupérer techniquement les données, j'utiliserai la bibliothèque [ebay
 
 Evidemment, cette façon de procéder sera à adapter selon le client. Nous espérons avoir accès aux annonces de l'entreprise ciblée afin de pouvoir générer des annonces qui correspondent aux besoins métiers.
 
-## IV. Vérifier combien d'espace les données prendront (données approximatives estimées en amont)
+# IV. Vérifier combien d'espace les données prendront (données approximatives estimées en amont)
 
-### Images
+## Images
 
 Taille moyenne de l'image : 500 Ko
 Nombre d'images : 10 000
 
-### Description
+## Description
 
 Taille moyenne de la description : 200 caractères (environ 400 octets)
 Nombre de descriptions : 10 000
 
-### Calculs :
+## Calculs
 
 Taille totale de l'image : 500 Ko * 10 000 = 5 000 000 Ko (ou 4,77 Go)
 Taille totale de la description : 400 octets * 1 000 = 400 000 octets (ou 3,81 Mo)
 
 
-## V. Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
+# V. Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
 
 1. Images
 
@@ -173,16 +173,16 @@ Pour cette preuve de concept, j'ai utilisé l'API d'Ebay pour récupérer des an
 
 Voici néanmoins [L'ACCORD DE LICENCE DE L'API d'Ebay](https://developer.ebay.com/join/api-license-agreement).
 
-## VI. Vérifier combien de place la data va occuper
+# VI. Vérifier combien de place la data va occuper
 
 La place de la data dépendra forcément des modéles utilisés et du nombre d'annonces à analyser par le LLM.
 En ce qui concerne les images, à titre d'exemple, le modéle Resnet50 occupe moins de 100MB. Pour ce qui est des annonces, un set de 150 annonces stockés sur MongoDB représente 212KB.
 
-## VII. Obtenir les autorisations d'accès (informatique)
+# VII. Obtenir les autorisations d'accès (informatique)
 
 Les modéles utilisés dans la preuve de concept sont open source et ne nécessite pas d'autorisation particuliére. L'utilisation de l'API d'Ebay est aussi libre d'accés et ne nécessite qu'une création d'un compte sur la plateforme dédiée.
 
-## VIII. Créer un espace de travail
+# VIII. Créer un espace de travail
 
 J'ai organisé stratégiquement mon projet en trois dépôts distincts, chacun servant un but spécifique pour améliorer la modularité, la maintenabilité et la collaboration :
 
@@ -205,7 +205,7 @@ Cette structure de trois dépôts offre plusieurs avantages, notamment une organ
 
 Vous pouvez accéder à une documentation spécifique pour chaque projet sur leur dépôt GitHub respectif.
 
-## IX. Récupérer les données
+# IX. Récupérer les données
 
 Aprés la récupération d'une clé spécifique, de l'installation de la librairie ebay_rest et sa configuration, voici la méthode que j'utilise pour obtenir des annonces depuis l'API EBAY :
 
@@ -261,7 +261,7 @@ Cette récupération est effectuée chaque fois qu'une image est postée et qu'u
 
 A noter que certains principes de la clean architecture ne sont pas encore appliqués et seront nécessaires pour des scripts de ce genre. Le principe de single responsability serait à appliquer pour une meilleure lisibilité et maintenabilité.
 
-## Convertir les données dans un format que je peux manipuler facilement (sans les changer)
+# Convertir les données dans un format que je peux manipuler facilement (sans les changer)
 
 Au début, j'ai choisi de construire un fichier CSV avec toutes mes descriptions et de le passer à l'algorithme directement après le nettoyage, mais après réflexion, j'ai préféré les stocker dans une base de données et récupérer les données en utilisant une API.
 
@@ -279,7 +279,7 @@ Ainsi, j'obtiens toutes ces données spécifiques de l'API eBay.
 
 Ces données sont ensuite transmises sous format JSON au modèle LLM.
 
-## X. Assurer que les données sensibles sont supprimées ou protégées (anonymisées).
+# X. Assurer que les données sensibles sont supprimées ou protégées (anonymisées).
 
 Le cas des annonces
 
@@ -294,31 +294,31 @@ Cela garantit que les adresses e-mail et les numéros de téléphone sont suppri
 
 Une grande question sera à se poser si la solution est mise sur le marché. Que faire des données qui ont servies à générer une annonce et qui sont stockées sur nos bases de données. Cette question mérite réflexion et sera sans doute au centre des négociations avec les futurs clients.
 
-## XI. Vérifier la taille et le type de la data (time series, sample, géographiques etc.)
+# XI. Vérifier la taille et le type de la data (time series, sample, géographiques etc.)
 
 La question des annonces : 
 
 La preuve de concept ne repose pas encore sur un dataset d'annonces formaté. Cette question devra être soulevée afin de déterminer ce qui constitue une annonce qui mérite d'être transmise au LLM afin de garantir un output de qualité.
 
-## XII. Explorer la data
+# XII. Explorer la data
 
 Ces questions ne sont pas encore posées en raison de la nature présente du projet. Si nous sommes amenés à changer de stratégie et devoir fournir notre modéle avec un dataset plus imposant et plus spécifique nous reviendrons sur ce sujet.
 
-## XIII. Préparer la data
+# XIII. Préparer la data
 
-### Préservation des données d'origine
+## Préservation des données d'origine
 
 Dans le pipeline mis en place dans cette preuve de concept, les descriptions sont stockées dans une base de données sur MONGO CLOUD aprés avoir été récuperées depuis l'API d'Ebay. Ceci permet de pouvoir récupérer une copie et de les manipuler si nécessaire.
 
-### Répétabilité et reproductibilité
+## Répétabilité et reproductibilité
 
 Le stockage de ces données ainsi que leur récupération par le biais d'une API que nous avons mis en place permet d'être accessible facilement pour un contributeur afin d'effectuer des modifications sur celles-ci.
 
-### Sécurité des données
+## Sécurité des données
 
 Stocker les données sur MongoDB offre une certaine sécurité car c'est un service en ligne qui a fait ses preuves et qui permet à ses utilisateurs de bénéficier d'un contrôle d'accés sécurisé avec des systémes d'authentification solide. Ce genre de service permet aussi de bénéficier des derniéres mises à jour en terme de sécurité.
 
-### Travailler avec des fonctions
+## Travailler avec des fonctions
 
 Réutilisabilité
 
@@ -344,7 +344,7 @@ Documentation
 
 Peu de commentaires sont écrits dans le code. La philosophie adoptée étant de produire du code assez explicite pour s'en passer.
 
-### Data cleaning
+## Data cleaning
 
 Traitement des valeurs manquantes
 
@@ -358,7 +358,7 @@ Gestion des doublons
 
 Une étape supplémentaire devra être aussi mis en place dans le futur afin de s'assurer que les annonces sont uniques. Je pourrais mettre en place un algorithme qui vérifie le contenu des descriptions et s'assure que chacune est unique avant de les stocker.
 
-## XIV. Travail d'analyse entre deux modéles permettant l'analyse d'images : MobileNetV2 vs ResNet50
+# XIV. Travail d'analyse entre deux modéles permettant l'analyse d'images : MobileNetV2 vs ResNet50
 
 Lorsqu'il s'agit de modèles de réseaux neuronaux pour l'analyse d'images, MobileNetV2 et ResNet50 sont deux choix populaires, chacun apportant des avantages et des caractéristiques distincts. Cette comparaison examine les deux modèles sous différents angles pour aider à choisir celui qui convient le mieux à mon besoin spécifique.
 
@@ -396,7 +396,7 @@ Lorsqu'il s'agit de modèles de réseaux neuronaux pour l'analyse d'images, Mobi
 ### Verdict
 En conclusion, j'ai fait le choix de ResNet50 par rapport aux exigences spécifiques du projet, notamment en termes de précision, de ressources disponibles et de taille du modèle.En effet,  ResNet50 excelle dans des tâches complexes nécessitant une profondeur significative.
 
-## XV. Choix du modéle LLM : Mistral vs LLama2
+# XV. Choix du modéle LLM : Mistral vs LLama2
 
 Sur un ensemble de données limité, Mistral affiche un score de 87,50 %, tandis que Llama 2 est à 50 % en terme d'efficacité. Mistral semble moins enclin à l'hallucination et à la censure excessive dans certains cas. Mistral semble le modéle à privilégier actuellement dans le projet qui nécessite de générer une annonce la plus pertinente par rapport aux annonces qui seront fourni au modéle.
 
