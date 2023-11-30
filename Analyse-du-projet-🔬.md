@@ -20,7 +20,7 @@ Voici l'algorithme que j'ai en tête :
 
 _**Quelle est la solution actuelle à ce problème (le cas échéant), et à quel point fonctionne-t-elle?**_
 
-Actuellement, les gens peuvent utiliser des outils tels que Jasper ou ChatGPT pour créer des descriptions de produits basées sur des mots-clés, mais ce ne sont pas des solutions intégrées dans des applications liées aux publicités ou à la mise à jour des profils.
+Actuellement, les gens peuvent utiliser des outils tels que Jasper ou ChatGPT pour créer des descriptions de produits basées sur des mots-clés, mais ce ne sont pas des solutions intégrées dans des applications e-commerce.
 
 _**Comment pouvez-vous formuler ce problème en termes d'apprentissage supervisé, non supervisé ou par renforcement?**_
 
@@ -57,7 +57,6 @@ _**Quelles hypothèses faites-vous sur le problème? Ces hypothèses sont-elles 
 Toutes ces hypothèses semblent être valides car elles dépendent des performances du système.
 
 _**Comment résoudriez-vous ce problème manuellement si vous deviez le faire?**_
-
 
 
 Si je devais résoudre le problème manuellement, je devrais :
