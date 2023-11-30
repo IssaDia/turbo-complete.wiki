@@ -399,3 +399,5 @@ En conclusion, j'ai fait le choix de ResNet50 par rapport aux exigences spécifi
 ## XV. Choix du modéle LLM : Mistral vs LLama2
 
 Sur un ensemble de données limité, Mistral affiche un score de 87,50 %, tandis que Llama 2 est à 50 % en terme d'efficacité. Mistral semble moins enclin à l'hallucination et à la censure excessive dans certains cas. Mistral semble le modéle à privilégier actuellement dans le projet qui nécessite de générer une annonce la plus pertinente par rapport aux annonces qui seront fourni au modéle.
+
+source complémentaire : https://www.promptfoo.dev/docs/guides/mistral-vs-llama/
