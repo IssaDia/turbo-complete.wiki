@@ -461,4 +461,6 @@ Voici mon utilisation de Mistral dans le projet :
         return description_string
 ````
 
-Cette fonction me permet d'établir un prompt personnalisé à partir du mot clé généré par la reconnaissance d'une image et du dataset des anoonces récupérees depuis l'API d'Ebay et de retourner une annonce.
+Cette fonction me permet d'établir un prompt personnalisé à partir du mot clé généré par la reconnaissance d'une image et du dataset des annonces récupérees depuis l'API d'Ebay et de retourner une annonce.
+
+J'espére que vous avez pris du plaisir à vous plonger avec moi dans ce projet que j'ai trouvé trés intéressant et formateur.
