@@ -395,3 +395,7 @@ Lorsqu'il s'agit de modèles de réseaux neuronaux pour l'analyse d'images, Mobi
 
 ### Verdict
 En conclusion, j'ai fait le choix de ResNet50 par rapport aux exigences spécifiques du projet, notamment en termes de précision, de ressources disponibles et de taille du modèle.En effet,  ResNet50 excelle dans des tâches complexes nécessitant une profondeur significative.
+
+## Choix du modéle LLM : Mistral vs LLama2
+
+Sur un ensemble de données limité, Mistral affiche un score de 87,50 %, tandis que Llama 2 est à 50 % en terme d'efficacité. Mistral semble moins enclin à l'hallucination et à la censure excessive dans certains cas. Mistral semble le modéle à privilégier actuellement dans le projet qui nécessite de générer une annonce la plus pertinente par rapport aux annonces qui seront fourni au modéle.
