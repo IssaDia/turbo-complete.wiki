@@ -6,15 +6,15 @@ L'objectif est de faciliter la rédaction d'une annonce sur les applications de 
 
 Le but est de générer une annonce basée sur une image d'entrée représentant un produit, en utilisant des techniques d'intelligence artificielle (IA) et de génération de langage naturel (NLG).
 
-Mon système sera capable d'analyser une image, de comprendre le contexte, puis de générer une description écrite adaptée à une annonce.
+Mon système sera capable de générer une description écrite adaptée à une annonce.
 
 L'objectif ultime est d'aider les gens à créer des publicités ou des profils engageants et persuasifs qui captivent l'attention du public cible.
 
 _**Comment votre solution sera-t-elle utilisée, et quel impact aura-t-elle?**_
 
-La solution peut être utilisée par des entreprises et des organisations qui veulent aider leurs utilisateurs à créer des annonces efficaces et rapides. Cela pourrait avoir un impact significatif sur le nombre d'annonces ou de profils mis à jour sur leur plateforme. Ainsi, cela pourrait potentiellement contribuer à augmenter les revenus et les ventes pour ces entreprises.
+La solution pourra, dans le futur,  être utilisée par des entreprises et des organisations qui veulent aider leurs utilisateurs à créer des annonces efficaces et rapides. Cela pourrait avoir un impact significatif sur le nombre d'annonces ou de profils mis à jour sur leur plateforme. Ainsi, cela pourrait potentiellement contribuer à augmenter les revenus et les ventes pour ces entreprises.
 
-Voici l'algorithme que j'ai en tête :
+Voici l'algorithme idéal que j'ai en tête :
 
 ![image](https://github.com/IssaDia/turbo-complete/assets/44264590/79752f2e-0bd8-403e-9f18-5cb2251f7fee)
 
