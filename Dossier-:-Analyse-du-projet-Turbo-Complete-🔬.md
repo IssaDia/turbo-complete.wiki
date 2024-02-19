@@ -154,12 +154,12 @@ Nombre d'images : 10 000
 ## Description
 
 Taille moyenne de la description : 200 caractères (environ 400 octets)
-Nombre de descriptions : 100
+Nombre de descriptions : 10 000
 
 ## Calculs
 
 Taille totale de l'image : 500 Ko * 10 000 = 5 000 000 Ko (ou 4,77 Go)
-Taille totale de la description : 400 octets * 100 = 40000 octets (soit 0.0381  Mo)
+Taille totale de la description : 400 octets * 10 000 = 4 000 000 octets (soit 3.81  Mo)
 
 # V. Vérifier les obligations légales, obtenir l'autorisation nécessaire si nécessaire.
 
